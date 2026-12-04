@@ -1246,6 +1246,12 @@ body.admin-on .toast{bottom:104px}
 .proc-figure .marker{z-index:4}
 .proc-figure .proc-caption{z-index:5}
 .process .proc-grid{margin-top:clamp(10px,2vw,22px)}
+.process{padding-top:clamp(44px,5vw,76px)}
+@media (max-width:960px){
+  .proc-figure{aspect-ratio:4/5;max-height:none}
+  .marker{width:40px;height:40px;font-size:11.5px}
+  .proc-caption{padding:16px 18px 14px}
+}
 @media (max-width:820px){
   .pkg-grid{flex-direction:column}
   .pkg-cell{flex:0 0 auto}
@@ -1603,10 +1609,10 @@ body.admin-on .toast{bottom:104px}
                     <img class="pm-bg" src="images/process/step-04-settle.jpg" alt="" aria-hidden="true">
                     <img class="pm-img" src="images/process/step-04-settle.jpg" alt="최종 정산 금액과 하객 명부가 정리된 장부 화면" width="589" height="550" loading="lazy" decoding="async">
                 </div>
-                <button class="marker" type="button" data-step="1" style="left:26%;top:30%" aria-pressed="true" aria-label="1단계 일정 확인과 전자계약">01</button>
-                <button class="marker" type="button" data-step="2" style="left:66%;top:22%" aria-pressed="false" aria-label="2단계 예식 2주 전 사전 체크">02</button>
-                <button class="marker" type="button" data-step="3" style="left:72%;top:52%" aria-pressed="false" aria-label="3단계 예식 90분 전 도착과 세팅">03</button>
-                <button class="marker" type="button" data-step="4" style="left:37%;top:66%" aria-pressed="false" aria-label="4단계 최종 정산과 엑셀·영상 전달">04</button>
+                <button class="marker" type="button" data-step="1" style="left:11%;top:16%" aria-pressed="true" aria-label="1단계 일정 확인과 전자계약">01</button>
+                <button class="marker" type="button" data-step="2" style="left:89%;top:16%" aria-pressed="false" aria-label="2단계 예식 2주 전 사전 체크">02</button>
+                <button class="marker" type="button" data-step="3" style="left:11%;top:76%" aria-pressed="false" aria-label="3단계 예식 90분 전 도착과 세팅">03</button>
+                <button class="marker" type="button" data-step="4" style="left:89%;top:76%" aria-pressed="false" aria-label="4단계 최종 정산과 엑셀·영상 전달">04</button>
                 <figcaption class="proc-caption">
                     <span id="step-caption-label">STEP 01 · 일정 확인</span>
                     <b id="step-caption">일정 확인과 전자계약</b>
@@ -2834,14 +2840,14 @@ body.admin-on .toast{bottom:104px}
     }
     markers.forEach(function (m) {
         m.addEventListener('click', function () { activateStep(m.getAttribute('data-step'), false); });
-        m.addEventListener('mouseenter', function () {
-            if (window.matchMedia('(hover: hover)').matches) activateStep(m.getAttribute('data-step'), true);
+        m.addEventListener('focus', function () {
+            if (m.matches(':focus-visible')) activateStep(m.getAttribute('data-step'), true);
         });
     });
     stepBtns.forEach(function (s) {
         s.addEventListener('click', function () { activateStep(s.getAttribute('data-step'), true); });
-        s.addEventListener('mouseenter', function () {
-            if (window.matchMedia('(hover: hover)').matches) activateStep(s.getAttribute('data-step'), true);
+        s.addEventListener('focus', function () {
+            if (s.matches(':focus-visible')) activateStep(s.getAttribute('data-step'), true);
         });
     });
 
