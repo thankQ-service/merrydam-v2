@@ -273,7 +273,7 @@ button.chip:hover{background:rgba(216,190,112,.14);color:var(--gold-2)}
 .section--paper .eyebrow{color:#9a6b2c}
 .section--paper .sec-no{color:rgba(60,41,18,.26);-webkit-text-stroke:1px rgba(60,41,18,.4)}
 .section--paper .lead{color:#6f6151}
-.section[id]{scroll-margin-top:calc(var(--head-h) + 6px)}
+.section[id],#experience,.ledger-band,.hero{scroll-margin-top:calc(var(--head-h) + 14px)}
 
 .sec-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(18px,3vw,48px);align-items:end;margin-bottom:clamp(30px,4.4vw,62px)}
 .sec-head>.sec-text{max-width:760px}
@@ -571,8 +571,9 @@ button.chip:hover{background:rgba(216,190,112,.14);color:var(--gold-2)}
 .proc-media{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .75s var(--ease),visibility .75s}
 .proc-media.is-active{opacity:1;visibility:visible;z-index:2}
 .proc-media img{position:absolute;inset:0;width:100%;height:100%}
-.proc-media .pm-bg{object-fit:cover;filter:blur(34px) brightness(.24) saturate(.7);transform:scale(1.12)}
-.proc-media .pm-img{object-fit:contain;z-index:1;padding:8%}
+.proc-media .pm-bg{object-fit:cover;z-index:0;filter:blur(34px) brightness(.2) saturate(.7);transform:scale(1.12)}
+.proc-media::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(10,7,1,.55);pointer-events:none}
+.proc-media .pm-img{object-fit:contain;z-index:2;padding:8%}
 .proc-media[data-fit="cover"] .pm-img{object-fit:cover;padding:0}
 .marker{
   position:absolute;z-index:5;width:42px;height:42px;transform:translate(-50%,-50%);
@@ -680,7 +681,9 @@ button.chip:hover{background:rgba(216,190,112,.14);color:var(--gold-2)}
 .pkg-price b{font-family:var(--display);font-size:clamp(34px,4.2vw,52px);font-weight:400;letter-spacing:.01em;color:var(--cream);line-height:1}
 .pkg-price .shimmer-text-ink{color:var(--salmon)}
 .pkg-price em{display:block;width:100%;font-style:normal;font-family:var(--label);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(233,220,182,.42)}
-.pkg-price .old{font-size:12px;color:rgba(233,220,182,.4);text-decoration:line-through}
+.pkg-price .cur{font-weight:700;font-size:14px;color:var(--cream)}
+.pkg-sub{display:flex;align-items:center;gap:8px;width:100%;margin-top:4px}
+.pkg-price .old{font-size:12px;color:rgba(233,220,182,.45);text-decoration:line-through}
 .pkg-price .save{font-family:var(--label);font-size:10px;letter-spacing:.12em;color:var(--terra);background:rgba(186,80,44,.14);padding:3px 7px;border:1px solid rgba(186,80,44,.4)}
 .pkg ul{display:flex;flex-direction:column;gap:10px;margin:2px 0 6px;flex:1}
 .pkg li{display:flex;gap:9px;font-size:12.5px;line-height:1.7;color:rgba(233,220,182,.68);font-weight:300}
@@ -730,20 +733,22 @@ button.chip:hover{background:rgba(216,190,112,.14);color:var(--gold-2)}
 .field-band.is-three{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .field-band.is-many{grid-template-columns:repeat(4,minmax(0,1fr))}
 .field-card{
-  position:relative;overflow:hidden;background:#241b0d;border:1px solid rgba(60,41,18,.2);
-  min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;cursor:pointer;
-  transition:transform .6s var(--ease),border-color .5s var(--ease);
+  position:relative;overflow:hidden;background:#f6efdd;border:1px solid rgba(60,41,18,.16);
+  display:flex;flex-direction:column;cursor:pointer;
+  transition:transform .55s var(--ease),border-color .45s var(--ease),box-shadow .55s var(--ease);
 }
-.field-card:hover{transform:translate3d(0,-5px,0);border-color:rgba(186,80,44,.6)}
-.field-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.72) saturate(.9);transition:transform 1.1s var(--ease),filter .6s;z-index:0}
-.field-card:hover img{transform:scale(1.05);filter:brightness(.62) saturate(1)}
-.field-card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(12,8,2,.94) 0%,rgba(12,8,2,.45) 42%,rgba(12,8,2,.08) 100%);pointer-events:none}
-.field-body{position:relative;z-index:2;padding:18px;color:var(--cream)}
-.f-meta{display:flex;justify-content:space-between;gap:10px;font-family:var(--label);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#e2c68a;margin-bottom:8px}
-.field-body h3{font-family:var(--serif);font-size:clamp(15px,1.5vw,18px);font-weight:700;line-height:1.45;letter-spacing:-.03em;color:#f6eed9}
-.field-body p{margin-top:7px;font-size:11.5px;line-height:1.7;color:rgba(233,220,182,.6);font-weight:300;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.field-body .link-arrow{margin-top:12px;font-size:10.5px;color:#efd79a;border-color:rgba(239,215,154,.42)}
-.field-tools{position:absolute;z-index:3;top:10px;right:10px;display:none;gap:6px}
+.field-card:hover{transform:translate3d(0,-4px,0);border-color:rgba(163,64,29,.5);box-shadow:0 24px 50px -34px rgba(43,32,14,.55)}
+.field-card img{position:static;width:100%;aspect-ratio:4/3.1;object-fit:cover;filter:brightness(.98);transition:filter .5s var(--ease)}
+.field-card:hover img{filter:brightness(1.05)}
+.field-card::after{content:none}
+.field-card>div[style*="bottom:14px"]{top:10px!important;bottom:auto!important;left:auto!important;right:10px!important;transform:none!important;background:rgba(250,247,244,.92)!important}
+.admin-on .field-card>div[style*="bottom:14px"]{display:none}
+.field-body{position:relative;z-index:2;padding:16px 18px 20px;color:#241b0d;display:flex;flex-direction:column;flex:1}
+.f-meta{display:flex;justify-content:space-between;gap:10px;font-family:var(--label);font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:#9a6b2c;margin-bottom:8px}
+.field-body h3{font-family:var(--serif);font-size:clamp(15px,1.5vw,18px);font-weight:700;line-height:1.45;letter-spacing:-.03em;color:#241b0d}
+.field-body p{margin-top:7px;font-size:11.5px;line-height:1.75;color:#6f6151;font-weight:300;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.field-body .link-arrow{margin-top:14px;align-self:flex-start;font-size:10.5px;color:var(--terra);border-color:rgba(163,64,29,.35)}
+.field-tools{position:absolute;z-index:5;top:10px;right:10px;display:none;gap:6px}
 .field-tools button{padding:5px 8px;background:rgba(18,13,5,.85);border:1px solid rgba(216,190,112,.35);font-size:10px;color:var(--cream)}
 .field-tools button.is-danger{color:#ffb4a4;border-color:rgba(255,120,90,.4)}
 .admin-on .field-tools{display:flex}
@@ -1248,7 +1253,7 @@ body.admin-on .toast{bottom:104px}
             <svg viewBox="0 0 200 200">
                 <defs><path id="stampCircle" d="M100,100 m-77,0 a77,77 0 1,1 154,0 a77,77 0 1,1 -154,0"></path></defs>
                 <circle cx="100" cy="100" r="96" fill="none" stroke="currentColor" stroke-width=".7" opacity=".55"></circle>
-                <text><textPath href="#stampCircle" startOffset="0">대표부부 직접 운영 · 축의금 접수 · 90분 전 도착 · </textPath></text>
+                <text><textPath href="#stampCircle" startOffset="0">MARRYDAM · WEDDING GIFT DESK · SINCE 2026 · </textPath></text>
             </svg>
         </div>
         <div class="stamp-core"><span class="sc-heart">♥</span><span class="sc-txt">MARRYDAM</span></div>
@@ -1669,7 +1674,7 @@ body.admin-on .toast{bottom:104px}
                 <span class="pkg-tag">Single side · 한측 집중</span>
                 <h3 class="h3">2인 1조 프리미엄</h3>
                 <p class="p-desc">신랑측 또는 신부측 한 곳만 집중 운영이 필요할 때</p>
-                <div class="pkg-price"><b>300,000</b><span style="font-weight:700;font-size:14px">원</span><em>추가금 일절 없음</em></div>
+                <div class="pkg-price"><b>300,000</b><span class="cur">원</span><em>추가금 일절 없음</em></div>
                 <ul>
                     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>대표부부 직접 운영 · 메인 기록 + 서브 응대</li>
                     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>실시간 모바일 디지털 장부 무제한 공유</li>
@@ -1686,7 +1691,7 @@ body.admin-on .toast{bottom:104px}
                 <span class="pkg-tag">Both sides · 양측 동시</span>
                 <h3 class="h3">4인 2조 올인원</h3>
                 <p class="p-desc">신랑측·신부측 양가를 품격 있게, 완전히 분리 운영</p>
-                <div class="pkg-price"><b class="shimmer-text-ink">550,000</b><span style="font-weight:700;font-size:14px">원</span><span class="old">600,000원</span><span class="save">5만원 즉시 절약</span><em>추가금 일절 없음</em></div>
+                <div class="pkg-price"><b class="shimmer-text-ink">550,000</b><span class="cur">원</span><span class="pkg-sub"><span class="old">600,000원</span><span class="save">5만원 즉시 절약</span></span><em>추가금 일절 없음</em></div>
                 <ul>
                     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>대표부부 포함 베테랑 4인 2조 양가 동시 투입</li>
                     <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>양가 개별 실시간 디지털 장부 링크</li>
