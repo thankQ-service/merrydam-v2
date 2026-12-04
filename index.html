@@ -3467,6 +3467,9 @@ body.admin-on .toast{bottom:104px}
                 ctx.fillStyle = grad;
                 ctx.fillRect(0, 0, w, h);
             });
+            // 텍스트 가독성 보장용 다크 베일
+            ctx.fillStyle = 'rgba(21,17,16,0.26)';
+            ctx.fillRect(0, 0, w, h);
         }
         function resize() {
             var rect = shell.getBoundingClientRect();
